@@ -1,0 +1,509 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | CampusGig</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .banner-bg {
+            background: radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.3), transparent 50%),
+                        linear-gradient(135deg, #0b1120 0%, #172554 55%, #1e3a8a 100%);
+        }
+
+        .banner-grid {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .profile-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f8fafc;
+            color: #0f172a;
+            outline: none;
+            font-size: 14px;
+            line-height: 1.5;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        .profile-input:disabled {
+            color: #475569;
+            background: #f8fafc;
+            border-color: #e2e8f0;
+            cursor: not-allowed;
+        }
+
+        .profile-input:not(:disabled) {
+            background: #ffffff;
+            border-color: #cbd5e1;
+        }
+
+        .profile-input:not(:disabled):hover {
+            border-color: #94a3b8;
+        }
+
+        .profile-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.01em;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+<!-- Navbar -->
+<nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+
+        <a href="#" class="text-xl font-extrabold tracking-tight text-blue-600">
+            Campus<span class="text-blue-400">Gig</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600">
+            <a href="{% url 'student_home' %}" class="px-3.5 py-2 rounded-lg hover:text-slate-900 hover:bg-slate-100/80 transition">
+                Home
+            </a>
+            <a href="{% url 'student_home' %}#jobs" class="px-3.5 py-2 rounded-lg hover:text-slate-900 hover:bg-slate-100/80 transition">
+                Explore Jobs
+            </a>
+            <a href="#" class="px-3.5 py-2 rounded-lg text-blue-600 bg-blue-50/80 font-semibold">
+                My Profile
+            </a>
+        </div>
+
+        <a href="{% url 'logout' %}"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+            </svg>
+            Logout
+        </a>
+
+    </div>
+</nav>
+
+
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-10">
+
+    <!-- Page Heading -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+
+        <div>
+            <p class="text-xs text-blue-600 font-semibold uppercase tracking-widest mb-1.5">
+                Student Dashboard / Profile
+            </p>
+
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                My Profile
+            </h1>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Manage your personal information, academic details, and career preferences.
+            </p>
+        </div>
+
+        <button type="button" id="editBtn"
+            onclick="enableEdit()"
+            class="inline-flex items-center gap-2 bg-slate-900 hover:bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+            </svg>
+            Edit Profile
+        </button>
+
+    </div>
+
+
+    <!-- Profile Header Card -->
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden mb-6">
+
+        <div class="banner-bg relative h-28">
+            <div class="banner-grid absolute inset-0 pointer-events-none"></div>
+        </div>
+
+        <div class="px-6 sm:px-8 pb-7">
+
+            <div class="flex flex-col sm:flex-row sm:items-end gap-5 -mt-12 relative">
+
+                <div class="w-24 h-24 rounded-2xl ring-4 ring-white bg-blue-600 flex items-center justify-center text-3xl font-bold text-white shadow-md shrink-0">
+                    {{ student.full_name|first|upper }}
+                </div>
+
+                <div class="flex-1 pt-1 sm:pb-1">
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-400 tracking-tight">
+                        {{ student.full_name }}
+                    </h2>
+
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 mt-1.5 text-sm text-slate-500">
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+                            </svg>
+                            {{ student.college_name }}
+                        </span>
+
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                            </svg>
+                            {{ student.email }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="sm:pb-2">
+                    <span class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 border border-blue-200/70 px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wide">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                        Student Account
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Profile Form -->
+    <form method="POST" enctype="multipart/form-data" id="profileForm">
+
+        {% csrf_token %}
+
+        <!-- Personal Information -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7 mb-6">
+
+            <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100">
+                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                </div>
+
+                <div>
+                    <h3 class="section-title">Personal Information</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Your basic identity and contact details</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <div>
+                    <label class="field-label">Full Name</label>
+                    <input type="text" name="full_name" value="{{ student.full_name }}" class="profile-input" disabled>
+                </div>
+
+                <div>
+                    <label class="field-label">Date of Birth</label>
+                    <input type="date" name="dob" value="{{ student.dob|date:'Y-m-d' }}" class="profile-input" disabled>
+                </div>
+
+                <div>
+                    <label class="field-label">Gender</label>
+                    <select name="gender" class="profile-input" disabled>
+                        <option value="">Select Gender</option>
+                        <option value="Male" {% if student.gender == 'Male' %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if student.gender == 'Female' %}selected{% endif %}>Female</option>
+                        <option value="Other" {% if student.gender == 'Other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="field-label">Email Address</label>
+                    <input type="email" name="email" value="{{ student.email }}" class="profile-input" disabled>
+                </div>
+
+                <div>
+                    <label class="field-label">Phone Number</label>
+                    <input type="text" name="phone" value="{{ student.phone }}" class="profile-input" disabled>
+                </div>
+
+                <div>
+                    <label class="field-label">Alternate Phone</label>
+                    <input type="text" name="alternate_phone" value="{{ student.alternate_phone }}" class="profile-input" disabled>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Education -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7 mb-6">
+
+            <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100">
+                <div class="w-10 h-10 bg-violet-50 text-violet-600 rounded-xl flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+                    </svg>
+                </div>
+
+                <div>
+                    <h3 class="section-title">Education Details</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Your current college and academic timeline</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <div class="md:col-span-2">
+                    <label class="field-label">College Name</label>
+                    <input type="text" name="college_name" value="{{ student.college_name }}" class="profile-input" disabled>
+                </div>
+
+                <div>
+                    <label class="field-label">Study Year</label>
+                    <input type="text" name="study_year" value="{{ student.study_year }}" class="profile-input" disabled>
+                </div>
+
+                <div>
+                    <label class="field-label">Graduation Year</label>
+                    <input type="text" name="graduation_year" value="{{ student.graduation_year }}" class="profile-input" disabled>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Career Preferences -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7 mb-6">
+
+            <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100">
+                <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" />
+                    </svg>
+                </div>
+
+                <div>
+                    <h3 class="section-title">Career Preferences</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Help employers match you with suitable roles</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <div class="md:col-span-2">
+                    <label class="field-label">Skills</label>
+                    <textarea name="skills" rows="3" class="profile-input" disabled>{{ student.skills }}</textarea>
+                </div>
+
+                <div>
+                    <label class="field-label">Preferred Job</label>
+                    <input type="text" name="preferred_job" value="{{ student.preferred_job }}" class="profile-input" disabled>
+                </div>
+
+                <div>
+                    <label class="field-label">Work Type</label>
+                    <select name="work_type" class="profile-input" disabled>
+                        <option value="Part Time" {% if student.work_type == 'Part Time' %}selected{% endif %}>Part Time</option>
+                        <option value="Full Time" {% if student.work_type == 'Full Time' %}selected{% endif %}>Full Time</option>
+                        <option value="Internship" {% if student.work_type == 'Internship' %}selected{% endif %}>Internship</option>
+                        <option value="Weekend" {% if student.work_type == 'Weekend' %}selected{% endif %}>Weekend</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="field-label">Availability</label>
+                    <input type="text" name="availability" value="{{ student.availability }}" class="profile-input" disabled>
+                </div>
+
+                <div>
+                    <label class="field-label">Experience</label>
+                    <input type="text" name="experience" value="{{ student.experience }}" class="profile-input" disabled>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Address -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7 mb-6">
+
+            <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100">
+                <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                    </svg>
+                </div>
+
+                <div>
+                    <h3 class="section-title">Address Information</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Your current residential location</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <div class="md:col-span-2">
+                    <label class="field-label">Address</label>
+                    <textarea name="address" rows="2" class="profile-input" disabled>{{ student.address }}</textarea>
+                </div>
+
+                <div>
+                    <label class="field-label">City</label>
+                    <input type="text" name="city" value="{{ student.city }}" class="profile-input" disabled>
+                </div>
+
+                <div>
+                    <label class="field-label">District</label>
+                    <input type="text" name="district" value="{{ student.district }}" class="profile-input" disabled>
+                </div>
+
+                <div>
+                    <label class="field-label">State</label>
+                    <input type="text" name="state" value="{{ student.state }}" class="profile-input" disabled>
+                </div>
+
+                <div>
+                    <label class="field-label">Pincode</label>
+                    <input type="text" name="pincode" value="{{ student.pincode }}" class="profile-input" disabled>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Resume -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7 mb-7">
+
+            <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-slate-100">
+                <div class="w-10 h-10 bg-rose-50 text-rose-600 rounded-xl flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                    </svg>
+                </div>
+
+                <div>
+                    <h3 class="section-title">Resume</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Upload a PDF or Word document (.pdf, .doc, .docx)</p>
+                </div>
+            </div>
+
+            {% if student.resume %}
+            <div class="mb-4 p-4 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 002.112 2.13" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-slate-800">Current Resume</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Your uploaded document is ready for applications</p>
+                    </div>
+                </div>
+
+                <a href="{{ student.resume.url }}" target="_blank"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-blue-600 text-xs font-semibold hover:border-blue-300 hover:bg-blue-50/50 transition shrink-0">
+                    View Resume
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                    </svg>
+                </a>
+            </div>
+            {% endif %}
+
+            <input type="file" name="resume" accept=".pdf,.doc,.docx"
+                   class="profile-input file:mr-4 file:py-1.5 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                   disabled>
+
+        </div>
+
+
+        <!-- Action Buttons -->
+        <div id="actionButtons" class="hidden sticky bottom-4 z-20 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-4 shadow-lg shadow-slate-900/5 justify-between items-center gap-4 mb-10">
+
+            <p class="hidden sm:block text-xs font-medium text-slate-500 pl-2">
+                Editing mode enabled — review your details before saving.
+            </p>
+
+            <div class="flex items-center justify-end gap-3 w-full sm:w-auto">
+                <button type="button" onclick="cancelEdit()"
+                    class="px-5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-700 font-semibold hover:bg-slate-100 transition cursor-pointer">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                    class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 shadow-sm transition cursor-pointer">
+                    Save Changes
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+</main>
+
+
+<!-- Footer -->
+<footer class="bg-white border-t border-slate-200 py-6">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500">
+        <span class="font-semibold text-blue-600">Campus<span class="text-blue-400">Gig</span></span>
+        <p>© 2026 CampusGig. Earn While You Learn.</p>
+    </div>
+</footer>
+
+
+<script>
+
+function enableEdit() {
+
+    document.querySelectorAll('.profile-input').forEach(input => {
+        input.disabled = false;
+    });
+
+    document.getElementById('editBtn').classList.add('hidden');
+
+    const buttons = document.getElementById('actionButtons');
+    buttons.classList.remove('hidden');
+    buttons.classList.add('flex');
+
+}
+
+function cancelEdit() {
+    window.location.reload();
+}
+
+</script>
+
+</body>
+</html>

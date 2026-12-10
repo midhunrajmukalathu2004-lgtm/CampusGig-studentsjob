@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employer Dashboard | CampusGig</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.banner-bg { background: radial-gradient(circle at 85% 20%, rgba(59,130,246,.28), transparent 45%), linear-gradient(135deg, #0b1120 0%, #172554 55%, #1e3a8a 100%); }
+.banner-grid { background-image: linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 32px 32px; }
+.sidebar-link { transition: background-color .15s ease, color .15s ease; }
+.sidebar-link:hover { background-color: rgba(255,255,255,.08); color: #fff; }
+</style>
+</head>
+<body class="bg-slate-50">
+
+<div class="flex flex-col min-h-screen">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-20 bg-white text-white shadow-xl">
+        <div class="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-4">
+
+            <div class="shrink-0">
+                <h1 class="text-xl font-extrabold tracking-tight text-blue-600">Campus<span class="text-blue-400">Gig</span></h1>
+                <p class="text-[11px] text-slate-400">Employer Portal</p>
+            </div>
+
+            <nav class="hidden lg:flex items-center gap-1">
+                <!-- Change href="/" if your home page uses another URL -->
+                {% comment %} <a href="/" class="sidebar-link rounded-lg px-3 py-2 text-sm font-medium text-slate-300">Home</a> {% endcomment %}
+                <a href="{% url 'employer_home' %}" class="rounded-lg px-3 py-2 text-sm font-semibold bg-blue-600 text-slate-400">Home</a>
+                <a href="/add_job/" class="sidebar-link rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:text-slate-500">Post a Job</a>
+                <a href="/job_details/" class="sidebar-link rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:text-slate-500">My Job Posts</a>
+                <a href="/application/" class="sidebar-link rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:text-slate-500">Applications</a>
+                {% comment %} <a href="/employer_contact/" class="sidebar-link rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:text-slate-500">Contact</a> {% endcomment %}
+
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:block text-right">
+                    <p class="text-sm font-semibold">{{ employer.employer_name }}</p>
+                    <p class="text-xs text-slate-400">{{ employer.company_name }}</p>
+                </div>
+
+                <div class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center font-bold text-sm shrink-0">
+                    {{ employer.employer_name|first|upper }}
+                </div>
+
+                {% block conent%}
+
+                <a href="{% url 'logout' %}" class="hidden lg:block text-sm font-medium text-red-600 hover:text-red-500 hover:bg-red-500/10 px-3 py-2 rounded-lg transition">Logout</a>
+
+                <button type="button"
+                        onclick="document.getElementById('mobileNav').classList.toggle('hidden')"
+                        class="lg:hidden p-2 rounded-lg border border-slate-700 text-slate-300"
+                        aria-label="Toggle Menu">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileNav" class="hidden lg:hidden border-t border-white px-5 py-3 space-y-1">
+            {% comment %} <a href="/" class="sidebar-link block px-3 py-2 rounded-lg text-sm text-slate-300">Home</a> {% endcomment %}
+            <a href="{% url 'employer_home' %}" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-blue-600">Home</a>
+            <a href="/add_job/" class="sidebar-link block px-3 py-2 rounded-lg text-sm text-slate-500">Post a Job</a>
+            <a href="/job_details/" class="sidebar-link block px-3 py-2 rounded-lg text-sm text-slate-500">My Job Posts</a>
+            <a href="/application/" class="sidebar-link block px-3 py-2 rounded-lg text-sm text-slate-500">Applications</a>
+            {% comment %} <a href="" class="sidebar-link block px-3 py-2 rounded-lg text-sm text-slate-500">Contact</a> {% endcomment %}
+            <a href="{% url 'logout' %}" class="block px-3 py-2 rounded-lg text-sm text-red-400 text-red-500">Logout</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 flex flex-col">
+
+        <!-- Page Title -->
+        <div class="max-w-7xl w-full mx-auto px-5 md:px-10 pt-6">
+            <p class="text-sm font-semibold text-blue-600">Employer Dashboard</p>
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Overview</h2>
+        </div>
+
+        <!-- Dashboard Body -->
+        <div class="flex-1 p-5 md:p-10 max-w-7xl w-full mx-auto">
+
+            <!-- Welcome Section -->
+            <div class="banner-bg relative rounded-2xl p-6 md:p-8 text-white mb-8 overflow-hidden shadow-lg">
+                <div class="banner-grid absolute inset-0 pointer-events-none"></div>
+                <div class="relative flex flex-wrap justify-between items-center gap-6">
+                    <div>
+                        <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3 py-1 rounded-full text-xs font-medium text-blue-100 mb-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Welcome back
+                        </span>
+                        <h1 class="text-2xl md:text-3xl font-bold tracking-tight">{{ employer.employer_name }}</h1>
+                        <p class="text-slate-300 mt-2 text-sm md:text-base max-w-xl leading-relaxed">
+                            Find the right talent for your company. Manage your job postings and connect with motivated students through CampusGig.
+                        </p>
+                    </div>
+                    <a href="/add_job/" class="bg-white text-slate-900 text-sm font-semibold px-5 py-3 rounded-xl hover:bg-blue-50 transition">+ Post a New Job</a>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <p class="text-sm font-semibold text-slate-500">Total Job Posts</p>
+                    <h3 class="text-3xl font-bold text-slate-900 mt-2">{{ job_count }}</h3>
+                    <p class="text-xs text-slate-400 mt-4">Jobs posted by your company</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <p class="text-sm font-semibold text-slate-500">Active Jobs</p>
+                    <h3 class="text-3xl font-bold text-emerald-600 mt-2">{{ active_job_count }}</h3>
+                    <p class="text-xs text-slate-400 mt-4">Currently available opportunities</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:col-span-2 lg:col-span-1">
+                    <p class="text-sm font-semibold text-slate-500">Company</p>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3 truncate">{{ employer.company_name }}</h3>
+                    <p class="text-xs text-slate-400 mt-4">Your registered organization</p>
+                </div>
+            </div>
+
+            <!-- Recent Job Posts -->
+            <div id="recent-jobs" class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                <div class="flex flex-wrap justify-between items-center gap-3 px-6 py-5 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Recent Job Posts</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Manage your latest job opportunities</p>
+                    </div>
+                    <a href="/add_job/" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold">+ Add Job</a>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                            <tr>
+                                <th class="px-6 py-3.5">Job Title</th>
+                                <th class="px-6 py-3.5">Location</th>
+                                <th class="px-6 py-3.5">Job Type</th>
+                                <th class="px-6 py-3.5">Status</th>
+                                <th class="px-6 py-3.5">Posted</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            {% for job in recent_jobs %}
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 font-semibold text-slate-900">{{ job.job_title }}</td>
+                                <td class="px-6 py-4 text-slate-600">{{ job.job_location }}</td>
+                                <td class="px-6 py-4 text-slate-600">{{ job.job_type }}</td>
+                                <td class="px-6 py-4">
+                                    {% if job.status == 'Active' %}
+                                    <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full text-xs font-semibold">Active</span>
+                                    {% else %}
+                                    <span class="bg-slate-100 text-slate-600 border border-slate-200 px-2.5 py-1 rounded-full text-xs font-semibold">Inactive</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-6 py-4 text-slate-500">{{ job.created_at|date:"d M Y" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="px-6 py-12 text-center">
+                                    <p class="font-semibold text-slate-900">No job posts yet</p>
+                                    <p class="text-sm text-slate-500 mt-1.5">Start finding talented students by posting your first job.</p>
+                                    <a href="" class="inline-block mt-5 bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-blue-700">Post Your First Job</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <footer class="text-center text-xs text-slate-400 mt-10 pt-6 border-t border-slate-200">
+                © 2026 CampusGig. Connecting students with opportunities.
+            </footer>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+</body>
+</html>

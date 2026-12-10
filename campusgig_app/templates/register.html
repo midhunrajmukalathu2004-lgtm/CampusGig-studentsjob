@@ -1,0 +1,813 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head> 
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusGig | Register</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen bg-slate-100">
+
+<!-- Navbar -->
+<nav class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+
+        <a href="{% url 'home' %}" class="text-xl font-bold text-sky-600 hover:text-sky-800 transition">
+            Campus<span class=" text-blue-400">Gig</span>
+        </a>
+
+        <div class="flex items-center gap-3">
+            <a href="{% url 'home' %}"
+               class="hidden sm:inline text-sm font-medium text-slate-600 hover:text-sky-700 transition">
+                Home
+            </a>
+
+            <a href="{% url 'login' %}"
+               class="bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold px-5 py-2 rounded-lg transition">
+                Login
+            </a>
+        </div>
+
+    </div>
+</nav>
+
+<div class="min-h-screen flex items-center justify-center px-4 py-10">
+
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl overflow-hidden">
+
+        <!-- Header -->
+        <div class="bg-sky-600 text-white text-center px-6 py-8">
+            <h1 class="text-3xl font-bold">Join CampusGig</h1>
+            <p class="mt-2 text-sky-100">
+                Find opportunities or hire talented students
+            </p>
+        </div>
+
+        <div class="p-6 md:p-10">
+
+            <!-- Registration Selection -->
+            <h2 class="text-xl font-bold text-center text-slate-800 mb-5">
+                Create Your Account
+            </h2>
+
+            <div class="grid grid-cols-2 gap-4 mb-8">
+
+                <button type="button" id="studentBtn"
+                    onclick="showForm('student')"
+                    class="border-2 border-sky-600 bg-sky-50 text-sky-700 rounded-xl p-5 font-semibold transition">
+                    <span class="text-3xl">🎓</span>
+                    <p class="mt-2">Student</p>
+                    <p class="text-xs font-normal mt-1">Looking for jobs</p>
+                </button>
+
+                <button type="button" id="employerBtn"
+                    onclick="showForm('employer')"
+                    class="border-2 border-slate-200 text-slate-600 rounded-xl p-5 font-semibold transition">
+                    <span class="text-3xl">🏢</span>
+                    <p class="mt-2">Employer</p>
+                    <p class="text-xs font-normal mt-1">Looking to hire</p>
+                </button>
+
+            </div>
+
+
+            <!-- ================= STUDENT FORM ================= -->
+
+            <form id="studentForm" method="POST" enctype="multipart/form-data" action="{% url 'register' %}" novalidate>
+                {% csrf_token %}
+
+                <input type="hidden" name="user_type" value="student">
+
+                <h2 class="text-2xl font-bold text-slate-800 mb-6">
+                    Student Registration
+                </h2>
+
+                <!-- Personal Details -->
+                <h3 class="text-lg font-semibold text-sky-700 border-b pb-2 mb-5">
+                    Personal Information
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Full Name *</label>
+                        <input type="text" name="full_name" required
+                            placeholder="Enter your full name"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Date of Birth *</label>
+                        <input type="date" name="date_of_birth" required
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Gender</label>
+                        <select name="gender" class="form-input">
+                            <option value="">Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                            <option>Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email Address *</label>
+                        <input type="email" name="email" required
+                            placeholder="example@gmail.com"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Contact Number *</label>
+                        <input type="tel" name="phone" required
+                            pattern="[0-9]{10}" maxlength="10"
+                            placeholder="10-digit mobile number"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Alternative Contact</label>
+                        <input type="tel" name="alternate_phone"
+                            pattern="[0-9]{10}" maxlength="10"
+                            placeholder="Alternative number"
+                            class="form-input">
+                    </div>
+
+                </div>
+
+                <!-- Education -->
+                <h3 class="text-lg font-semibold text-sky-700 border-b pb-2 mt-9 mb-5">
+                    Education Information
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">College / University Name *</label>
+                        <input type="text" name="college_name" required
+                            placeholder="Enter college name"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">College Place *</label>
+                        <input type="text" name="college_place" required
+                            placeholder="Enter college location"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Degree / Course *</label>
+                        <input type="text" name="course" required
+                            placeholder="e.g. BSc Mathematics, BCA"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Specialization</label>
+                        <input type="text" name="specialization"
+                            placeholder="e.g. Computer Science"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Current Study Year *</label>
+                        <select name="study_year" required class="form-input">
+                            <option value="">Select Year</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                            <option>Completed</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Graduation Year</label>
+                        <input type="number" name="graduation_year"
+                            min="2020" max="2040"
+                            placeholder="e.g. 2027"
+                            class="form-input">
+                    </div>
+
+                </div>
+
+                <!-- Address -->
+                <h3 class="text-lg font-semibold text-sky-700 border-b pb-2 mt-9 mb-5">
+                    Residential Address
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium mb-2">Full Address *</label>
+                        <textarea name="address" required rows="2"
+                            placeholder="House name, street, landmark"
+                            class="form-input"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Place / City *</label>
+                        <input type="text" name="city" required class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">District *</label>
+                        <input type="text" name="district" required class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">State *</label>
+                        <input type="text" name="state" value="Kerala" required class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Pincode *</label>
+                        <input type="text" name="pincode" required
+                            pattern="[0-9]{6}" maxlength="6"
+                            placeholder="6-digit pincode"
+                            class="form-input">
+                    </div>
+
+                </div>
+
+                <!-- Job Preferences -->
+                <h3 class="text-lg font-semibold text-sky-700 border-b pb-2 mt-9 mb-5">
+                    Skills & Job Preferences
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Skills</label>
+                        <input type="text" name="skills"
+                            placeholder="Python, Excel, Communication"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Preferred Job Role *</label>
+                        <input type="text" name="preferred_job" required
+                            placeholder="e.g. Data Entry, Sales Assistant"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Preferred Work Type</label>
+                        <select name="work_type" class="form-input">
+                            <option value="">Select Work Type</option>
+                            <option>Part-time</option>
+                            <option>Work from Home</option>
+                            <option>Internship</option>
+                            <option>Weekend Job</option>
+                            <option>Temporary</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Availability</label>
+                        <select name="availability" class="form-input">
+                            <option value="">Select Availability</option>
+                            <option>Morning</option>
+                            <option>Afternoon</option>
+                            <option>Evening</option>
+                            <option>Weekends</option>
+                            <option>Flexible</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Previous Experience</label>
+                        <select name="experience" class="form-input">
+                            <option value="">Select Experience</option>
+                            <option>Fresher</option>
+                            <option>Less than 1 year</option>
+                            <option>1-2 years</option>
+                            <option>More than 2 years</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Upload Resume (PDF)</label>
+                        <input type="file" name="resume" accept=".pdf" class="form-input">
+                    </div>
+
+                </div>
+
+                <!-- Student Password -->
+                <h3 class="text-lg font-semibold text-sky-700 border-b pb-2 mt-9 mb-5">
+                    Account Security
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Password *</label>
+                        <input type="password" name="password" required minlength="8"
+                            placeholder="Minimum 8 characters"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Confirm Password *</label>
+                        <input type="password" name="confirm_password" required minlength="8"
+                            placeholder="Confirm password"
+                            class="form-input">
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 rounded-lg mt-8 transition">
+                    Create Student Account
+                </button>
+
+            </form>
+
+
+            <!-- ================= EMPLOYER FORM ================= -->
+
+            <form id="employerForm" method="POST"
+                enctype="multipart/form-data" class="hidden" action="{% url 'employer_register' %}" novalidate>
+
+                {% csrf_token %}
+
+                <input type="hidden" name="user_type" value="employer">
+
+                <h2 class="text-2xl font-bold text-slate-800 mb-6">
+                    Employer Registration
+                </h2>
+
+                <!-- Employer Details -->
+                <h3 class="text-lg font-semibold text-sky-700 border-b pb-2 mb-5">
+                    Employer Information
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Employer Name *</label>
+                        <input type="text" name="employer_name" required
+                            placeholder="Enter employer name"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Contact Number *</label>
+                        <input type="tel" name="phone" required
+                            pattern="[0-9]{10}" maxlength="10"
+                            placeholder="10-digit mobile number"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email Address *</label>
+                        <input type="email" name="email" required
+                            placeholder="Enter email address"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Designation / Position</label>
+                        <input type="text" name="designation"
+                            placeholder="e.g. Owner, HR Manager"
+                            class="form-input">
+                    </div>
+
+                </div>
+
+                <!-- Company Details -->
+                <h3 class="text-lg font-semibold text-sky-700 border-b pb-2 mt-9 mb-5">
+                    Company Information
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Company Name *</label>
+                        <input type="text" name="company_name" required
+                            placeholder="Enter company name"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Industry / Business Type *</label>
+                        <input type="text" name="industry" required
+                            placeholder="e.g. IT, Retail, Education"
+                            class="form-input">
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium mb-2">Company Details *</label>
+                        <textarea name="company_details" required rows="4"
+                            placeholder="Describe your company, services and business activities"
+                            class="form-input"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Company Website</label>
+                        <input type="url" name="website"
+                            placeholder="https://www.example.com"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Company Size</label>
+                        <select name="company_size" class="form-input">
+                            <option value="">Select Company Size</option>
+                            <option>1-10 Employees</option>
+                            <option>11-50 Employees</option>
+                            <option>51-200 Employees</option>
+                            <option>201-500 Employees</option>
+                            <option>500+ Employees</option>
+                        </select>
+                    </div>
+
+                    {% comment %} <div>
+                        <label class="block text-sm font-medium mb-2">Company Logo</label>
+                        <input type="file" name="company_logo" accept="image/*"
+                            class="form-input">
+                    </div> {% endcomment %}
+
+                </div>
+
+                <!-- Company Address -->
+                <h3 class="text-lg font-semibold text-sky-700 border-b pb-2 mt-9 mb-5">
+                    Company Address
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium mb-2">Office Address *</label>
+                        <textarea name="company_address" required rows="2"
+                            placeholder="Building name, street and landmark"
+                            class="form-input"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Place / City *</label>
+                        <input type="text" name="company_city" required
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">District *</label>
+                        <input type="text" name="company_district" required
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">State *</label>
+                        <input type="text" name="company_state" value="Kerala" required
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Pincode *</label>
+                        <input type="text" name="company_pincode" required
+                            pattern="[0-9]{6}" maxlength="6"
+                            placeholder="6-digit pincode"
+                            class="form-input">
+                    </div>
+
+                </div>
+
+                <!-- Employer Password -->
+                <h3 class="text-lg font-semibold text-sky-700 border-b pb-2 mt-9 mb-5">
+                    Account Security
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Password *</label>
+                        <input type="password" name="password" required minlength="8"
+                            placeholder="Minimum 8 characters"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Confirm Password *</label>
+                        <input type="password" name="confirm_password" required minlength="8"
+                            placeholder="Confirm password"
+                            class="form-input">
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 rounded-lg mt-8 transition">
+                    Create Employer Account
+                </button>
+
+            </form>
+
+            <!-- Login -->
+            <p class="text-center text-sm text-slate-500 mt-7">
+                Already have an account?
+                <a href="{% url 'login' %}" class="text-sky-600 font-semibold hover:underline">
+                    Login
+                </a>
+            </p>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- Common Input Styling -->
+<style>
+    .form-input {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 12px 14px;
+        outline: none;
+        background: white;
+        transition: 0.2s;
+    }
+
+    .form-input:focus {
+        border-color: #0284c7;
+        box-shadow: 0 0 0 2px #bae6fd;
+    }
+
+    /* Validation states */
+    .form-input.is-invalid {
+        border-color: #dc2626;
+    }
+
+    .form-input.is-invalid:focus {
+        border-color: #dc2626;
+        box-shadow: 0 0 0 2px #fecaca;
+    }
+
+    .form-input.is-valid {
+        border-color: #16a34a;
+    }
+
+    .error-text {
+        color: #dc2626;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+</style>
+
+<!-- Form Switching -->
+<script>
+
+    function showForm(type) {
+
+        const studentForm = document.getElementById("studentForm");
+        const employerForm = document.getElementById("employerForm");
+
+        const studentBtn = document.getElementById("studentBtn");
+        const employerBtn = document.getElementById("employerBtn");
+
+        const activeClass =
+            "border-2 border-sky-600 bg-sky-50 text-sky-700 rounded-xl p-5 font-semibold transition";
+
+        const inactiveClass =
+            "border-2 border-slate-200 text-slate-600 rounded-xl p-5 font-semibold transition";
+
+        if (type === "student") {
+
+            studentForm.classList.remove("hidden");
+            employerForm.classList.add("hidden");
+
+            studentBtn.className = activeClass;
+            employerBtn.className = inactiveClass;
+
+        } else {
+
+            employerForm.classList.remove("hidden");
+            studentForm.classList.add("hidden");
+
+            employerBtn.className = activeClass;
+            studentBtn.className = inactiveClass;
+
+        }
+
+    }
+
+</script>
+
+<!-- Form Validation -->
+<script>
+
+    const NAME_FIELDS = ["full_name", "employer_name"];
+    const PHONE_FIELDS = ["phone", "alternate_phone"];
+    const PINCODE_FIELDS = ["pincode", "company_pincode"];
+    const TEXT_FIELDS = [
+        "college_name", "college_place", "course", "specialization",
+        "city", "district", "state", "preferred_job",
+        "company_name", "industry", "designation",
+        "company_city", "company_district", "company_state"
+    ];
+
+    function getError(el, form) {
+
+        const name = el.name;
+
+        // File input (resume)
+        if (el.type === "file") {
+            if (!el.files.length) return "";
+            const file = el.files[0];
+            if (!/\.pdf$/i.test(file.name)) return "Only PDF files are allowed";
+            if (file.size > 5 * 1024 * 1024) return "File size must be less than 5 MB";
+            return "";
+        }
+
+        const value = el.value.trim();
+
+        // Required check
+        if (!value) {
+            if (!el.hasAttribute("required")) return "";
+            return el.tagName === "SELECT" ? "Please select an option" : "This field is required";
+        }
+
+        // Name fields
+        if (NAME_FIELDS.includes(name)) {
+            if (value.length < 2) return "Name must be at least 2 characters";
+            if (!/^[A-Za-z][A-Za-z\s.'-]*$/.test(value)) return "Name can only contain letters, spaces, . ' and -";
+        }
+
+        // Date of birth
+        if (name === "date_of_birth") {
+            const dob = new Date(value);
+            const today = new Date();
+            if (isNaN(dob.getTime())) return "Enter a valid date";
+            if (dob > today) return "Date of birth cannot be in the future";
+            let age = today.getFullYear() - dob.getFullYear();
+            const m = today.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+            if (age < 16) return "You must be at least 16 years old";
+            if (age > 60) return "Please enter a valid date of birth";
+        }
+
+        // Email
+        if (name === "email") {
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return "Enter a valid email address";
+        }
+
+        // Phone numbers (Indian mobile: starts with 6-9)
+        if (PHONE_FIELDS.includes(name)) {
+            if (!/^[6-9]\d{9}$/.test(value)) return "Enter a valid 10-digit mobile number";
+            if (name === "alternate_phone") {
+                const main = form.querySelector('[name="phone"]');
+                if (main && main.value.trim() === value) return "Alternative number must be different from the main number";
+            }
+        }
+
+        // Graduation year
+        if (name === "graduation_year") {
+            const yr = Number(value);
+            if (!Number.isInteger(yr) || yr < 2020 || yr > 2040) return "Enter a year between 2020 and 2040";
+        }
+
+        // Pincode
+        if (PINCODE_FIELDS.includes(name)) {
+            if (!/^[1-9][0-9]{5}$/.test(value)) return "Enter a valid 6-digit pincode";
+        }
+
+        // Generic text fields
+        if (TEXT_FIELDS.includes(name)) {
+            if (value.length < 2) return "Must be at least 2 characters";
+        }
+
+        // Addresses
+        if (name === "address" || name === "company_address") {
+            if (value.length < 10) return "Please enter a complete address (at least 10 characters)";
+        }
+
+        // Company description
+        if (name === "company_details") {
+            if (value.length < 20) return "Please describe your company in at least 20 characters";
+        }
+
+        // Website
+        if (name === "website") {
+            try {
+                const url = new URL(value);
+                if (!["http:", "https:"].includes(url.protocol)) throw new Error();
+            } catch (e) {
+                return "Enter a valid URL starting with http:// or https://";
+            }
+        }
+
+        // Password
+        if (name === "password") {
+            if (value.length < 8) return "Password must be at least 8 characters";
+            if (!/[A-Za-z]/.test(value) || !/\d/.test(value)) return "Password must contain at least one letter and one number";
+        }
+
+        // Confirm password
+        if (name === "confirm_password") {
+            const pw = form.querySelector('[name="password"]');
+            if (pw && pw.value !== el.value) return "Passwords do not match";
+        }
+
+        return "";
+    }
+
+    function showError(el, message) {
+
+        const wrapper = el.parentElement;
+        let errorEl = wrapper.querySelector(".error-text");
+
+        if (message) {
+            if (!errorEl) {
+                errorEl = document.createElement("p");
+                errorEl.className = "error-text";
+                wrapper.appendChild(errorEl);
+            }
+            errorEl.textContent = message;
+            el.classList.add("is-invalid");
+            el.classList.remove("is-valid");
+        } else {
+            if (errorEl) errorEl.remove();
+            el.classList.remove("is-invalid");
+            if (el.value.trim() || (el.files && el.files.length)) {
+                el.classList.add("is-valid");
+            } else {
+                el.classList.remove("is-valid");
+            }
+        }
+    }
+
+    function validateField(el, form) {
+        const message = getError(el, form);
+        showError(el, message);
+        return !message;
+    }
+
+    function setupFormValidation(form) {
+
+        const fields = form.querySelectorAll("input.form-input, select.form-input, textarea.form-input");
+
+        fields.forEach(function (el) {
+
+            // Allow only digits in phone and pincode fields
+            if (PHONE_FIELDS.includes(el.name) || PINCODE_FIELDS.includes(el.name)) {
+                el.addEventListener("input", function () {
+                    el.value = el.value.replace(/\D/g, "");
+                });
+            }
+
+            // Validate when leaving the field
+            el.addEventListener("blur", function () {
+                validateField(el, form);
+            });
+
+            // Re-validate while typing once the field has been flagged
+            const liveEvent = (el.tagName === "SELECT" || el.type === "file") ? "change" : "input";
+            el.addEventListener(liveEvent, function () {
+                if (el.classList.contains("is-invalid")) {
+                    validateField(el, form);
+                }
+
+                // Keep confirm password and alternate phone in sync
+                if (el.name === "password") {
+                    const confirm = form.querySelector('[name="confirm_password"]');
+                    if (confirm && confirm.value) validateField(confirm, form);
+                }
+                if (el.name === "phone") {
+                    const alt = form.querySelector('[name="alternate_phone"]');
+                    if (alt && alt.value) validateField(alt, form);
+                }
+            });
+        });
+
+        form.addEventListener("submit", function (e) {
+
+            let firstInvalid = null;
+
+            fields.forEach(function (el) {
+                const ok = validateField(el, form);
+                if (!ok && !firstInvalid) firstInvalid = el;
+            });
+
+            if (firstInvalid) {
+                e.preventDefault();
+                firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+                firstInvalid.focus({ preventScroll: true });
+            }
+        });
+    }
+
+    setupFormValidation(document.getElementById("studentForm"));
+    setupFormValidation(document.getElementById("employerForm"));
+
+</script>
+
+
+</body>
+</html>

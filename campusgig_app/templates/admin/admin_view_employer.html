@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employer Details | CampusGig</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-900 text-white p-6 hidden md:block">
+
+        <h1 class="text-2xl font-bold text-blue-400 mb-10">
+            <span class="text-blue-600">Campus</span>Gig
+        </h1>
+
+        <nav class="space-y-4">
+
+            <a href="{% url 'admin_home' %}"
+               class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+               
+                Dashboard
+            </a>
+
+            <a href="{% url 'admin_managestudent' %}"
+               class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                Manage Students
+            </a>
+
+            <a href="{% url 'admin_manageemployer' %}"
+               class="block bg-blue-600 rounded-lg px-4 py-3">
+                Manage Employers
+            </a>
+
+            <a href="/admin_managejobs/"
+               class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                Manage Jobs
+            </a>
+
+            <a href="/application_view/"
+               class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                Job Applications
+            </a>
+
+            <a href="/contact/"
+            class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                Contact Messages
+            </a>
+
+            <a href="{% url 'logout' %}"
+               class="block p-3 rounded-lg hover:bg-red-600">
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="flex-1 p-5 md:p-10">
+
+        <!-- Header -->
+        <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+
+            <div>
+                <h2 class="text-3xl font-bold text-gray-800">
+                    Employer Details
+                </h2>
+
+                <p class="text-gray-500 mt-1">
+                    View registered employer information
+                </p>
+            </div>
+
+            <a href="{% url 'admin_manageemployer' %}"
+               class="bg-slate-800 text-white px-5 py-3 rounded-lg hover:bg-slate-700">
+                Back to Employers
+            </a>
+
+        </div>
+
+
+        <!-- Employer Profile Card -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+
+            <!-- Profile Header -->
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-8">
+
+                <div class="flex flex-wrap items-center gap-5">
+
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-blue-600 text-3xl font-bold">
+                        {{ employer.employer_name|first|upper }}
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold text-white">
+                            {{ employer.employer_name }}
+                        </h3>
+
+                        <p class="text-blue-100 mt-1">
+                            {{ employer.designation }}
+                        </p>
+
+                        <p class="text-blue-100 text-sm mt-1">
+                            Employer ID: {{ employer.id }}
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Employer Information -->
+            <div class="p-6 md:p-8">
+
+                <h3 class="text-xl font-semibold text-gray-800 mb-6">
+                    Personal Information
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <div>
+                        <p class="text-sm text-gray-500">
+                            Employer Name
+                        </p>
+
+                        <p class="font-medium text-gray-800 mt-1">
+                            {{ employer.employer_name }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">
+                            Email Address
+                        </p>
+
+                        <p class="font-medium text-gray-800 mt-1">
+                            {{ employer.email|default:"Not provided" }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">
+                            Phone Number
+                        </p>
+
+                        <p class="font-medium text-gray-800 mt-1">
+                            {{ employer.phone|default:"Not provided" }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">
+                            Designation
+                        </p>
+
+                        <p class="font-medium text-gray-800 mt-1">
+                            {{ employer.designation|default:"Not provided" }}
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <hr class="my-8">
+
+
+                <!-- Company Information -->
+                <h3 class="text-xl font-semibold text-gray-800 mb-6">
+                    Company Information
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <div>
+                        <p class="text-sm text-gray-500">
+                            Company Name
+                        </p>
+
+                        <p class="font-medium text-gray-800 mt-1">
+                            {{ employer.company_name }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">
+                            Industry
+                        </p>
+
+                        <p class="font-medium text-gray-800 mt-1">
+                            {{ employer.industry|default:"Not provided" }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">
+                            Company Website
+                        </p>
+
+                        <p class="font-medium text-blue-600 mt-1">
+                            {% if employer.website %}
+                                <a href="{{ employer.website }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="hover:underline">
+                                    {{ employer.website }}
+                                </a>
+                            {% else %}
+                                Not provided
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">
+                            Company Size
+                        </p>
+
+                        <p class="font-medium text-gray-800 mt-1">
+                            {{ employer.company_size|default:"Not provided" }}
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <p class="text-sm text-gray-500">
+                            Company Address
+                        </p>
+
+                        <p class="font-medium text-gray-800 mt-1">
+                            {{ employer.company_address|default:"Not provided" }}
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <p class="text-sm text-gray-500">
+                            Company Details
+                        </p>
+
+                        <p class="text-gray-800 mt-2 leading-7">
+                            {{ employer.company_details|default:"No company description available." }}
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Footer Actions -->
+                <div class="flex flex-wrap gap-3 mt-10 pt-6 border-t">
+
+                    <a href="{% url 'admin_manageemployer' %}"
+                       class="bg-gray-200 text-gray-800 px-5 py-3 rounded-lg hover:bg-gray-300">
+                        Back
+                    </a>
+
+                    {% if employer.email %}
+                    {% comment %} <a href="mailto:{{ employer.email }}"
+                       class="bg-blue-600 text-white px-5 py-3 rounded-lg hover:bg-blue-700">
+                        Contact Employer {% endcomment %}
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,374 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Jobs | CampusGig</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .banner-bg {
+            background:
+                radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.3), transparent 50%),
+                linear-gradient(135deg, #0b1120 0%, #172554 55%, #1e3a8a 100%);
+        }
+
+        .banner-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #0f172a;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .search-input:hover {
+            border-color: #94a3b8;
+        }
+
+        .search-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.01em;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .job-card {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .job-card:hover {
+            border-color: #bfdbfe;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+<!-- Navbar -->
+<nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+
+        <a href="#" class="text-xl font-extrabold tracking-tight text-blue-600">
+            Campus<span class="text-blue-400">Gig.</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600">
+            <a href="{% url 'student_home' %}" class="px-3.5 py-2 rounded-lg hover:text-slate-900 hover:bg-slate-100/80 transition">
+                Home
+            </a>
+
+            <a href="{% url 'student_home' %}#jobs" class="px-3.5 py-2 rounded-lg text-blue-600 bg-blue-50/80 font-semibold">
+                Explore Jobs
+            </a>
+
+            <a href="/student_profile/" class="px-3.5 py-2 rounded-lg hover:text-slate-900 hover:bg-slate-100/80 transition">
+                My Profile
+            </a>
+        </div>
+
+        <a href="{% url 'logout' %}"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+            </svg>
+            Logout
+        </a>
+
+    </div>
+</nav>
+
+
+<!-- Page Content -->
+<main class="flex-grow">
+
+    <!-- Page Banner -->
+    <section class="banner-bg banner-grid">
+        <div class="max-w-7xl mx-auto px-6 py-12 md:py-16">
+
+            <div class="max-w-3xl">
+                <p class="text-blue-500 text-sm font-semibold uppercase tracking-wider mb-3">
+                    CampusGig Opportunities
+                </p>
+
+                <h1 class="text-3xl md:text-4xl font-extrabold text-slate-400">
+                    Find Your Next <span class="text-blue-500">Opportunity</span>
+                </h1>
+
+                <p class="mt-4 text-slate-900 text-sm md:text-base leading-relaxed">
+                    Discover flexible jobs that fit your skills, schedule, and student life.
+                    Earn while you learn.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Search Section -->
+    <section class="max-w-7xl mx-auto px-6 -mt-6 relative z-10">
+
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 md:p-6">
+
+            <form method="GET" action="{% url 'explore_jobs' %}"
+                  class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+
+                <div class="md:col-span-5">
+                    <label for="search" class="field-label">
+                        Job title or skills
+                    </label>
+
+                    <input
+                        type="text"
+                        id="search"
+                        name="search"
+                        value="{{ search }}"
+                        placeholder="e.g. Python Developer"
+                        class="search-input">
+                </div>
+
+                <div class="md:col-span-5">
+                    <label for="location" class="field-label">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        value="{{ location }}"
+                        placeholder="e.g. Kochi"
+                        class="search-input">
+                </div>
+
+                <div class="md:col-span-2">
+                    <button
+                        type="submit"
+                        class="w-full inline-flex justify-center items-center px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition shadow-sm">
+
+                        <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path stroke-linecap="round" d="m16 16 4 4"></path>
+                        </svg>
+
+                        Search
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Job Results -->
+    <section class="max-w-7xl mx-auto px-6 py-10 md:py-12">
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+
+            <div>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900">
+                    Search Results
+                </h2>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    {% if search or location %}
+                        Jobs matching your search
+                    {% else %}
+                        Explore available job opportunities
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="text-sm font-medium text-slate-500">
+                {{ jobs|length }} job{{ jobs|length|pluralize }} found
+            </div>
+
+        </div>
+
+
+        {% if jobs %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+                {% for job in jobs %}
+
+                    <div class="job-card bg-white border border-slate-200 rounded-2xl p-6 flex flex-col">
+
+                        <!-- Job Header -->
+                        <div class="flex items-start justify-between gap-3 mb-4">
+
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                                    <rect x="3" y="7" width="18" height="14" rx="2"></rect>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18M10 12v2h4v-2"></path>
+                                </svg>
+                            </div>
+
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
+                                {{ job.status }}
+                            </span>
+
+                        </div>
+
+
+                        <!-- Job Details -->
+                        <div class="flex-grow">
+
+                            <h3 class="text-lg font-bold text-slate-900 leading-snug">
+                                {{ job.job_title }}
+                            </h3>
+
+                            <p class="text-sm font-medium text-slate-600 mt-1">
+                                {{ job.employer.company_name }}
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mt-4">
+
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">
+                                    {{ job.job_type }}
+                                </span>
+
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">
+                                    {{ job.job_location }}
+                                </span>
+
+                            </div>
+
+                            <p class="text-sm text-slate-500 leading-relaxed mt-4">
+                                {{ job.job_description|truncatewords:25 }}
+                            </p>
+
+                        </div>
+
+
+                        <!-- Salary and Button -->
+                        <div class="border-t border-slate-100 mt-5 pt-5">
+
+                            <div class="flex items-center justify-between gap-3 mb-4">
+
+                                <span class="text-xs font-medium text-slate-500">
+                                    Salary
+                                </span>
+
+                                <span class="text-sm font-bold text-slate-900">
+                                    {% if job.salary %}
+                                        ₹{{ job.salary }}
+                                    {% else %}
+                                        Not specified
+                                    {% endif %}
+                                </span>
+
+                            </div>
+
+                            <a href="{% url 'job_view' job.id %}"
+                               class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition">
+
+                                View Job Details
+
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path>
+                                </svg>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <!-- No Results -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-10 md:p-16 text-center">
+
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-5">
+                    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path stroke-linecap="round" d="m16 16 4 4"></path>
+                    </svg>
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-900">
+                    No jobs found
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2 max-w-md mx-auto leading-relaxed">
+                    We couldn't find any jobs matching your search.
+                    Try using a different job title, skill, or location.
+                </p>
+
+                <a href="{% url 'explore_jobs' %}"
+                   class="inline-flex items-center justify-center mt-6 px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition">
+                    View All Jobs
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+
+<!-- Footer -->
+<footer class="mt-auto border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+
+        <p class="text-sm text-slate-500">
+            © {% now "Y" %} CampusGig. All rights reserved.
+        </p>
+
+        <p class="text-sm font-medium text-slate-500">
+            Earn While You Learn.
+        </p>
+
+    </div>
+</footer>
+
+</body>
+</html>

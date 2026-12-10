@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post a Job | CampusGig</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body { font-family: 'Inter', sans-serif; color: #0f172a; -webkit-font-smoothing: antialiased; }
+.banner-bg { background: radial-gradient(circle at 85% 20%, rgba(59,130,246,.28), transparent 45%), linear-gradient(135deg, #0b1120 0%, #172554 55%, #1e3a8a 100%); }
+.nav-link { display: block; padding: .5rem .75rem; border-radius: .5rem; font-size: .875rem; font-weight: 500; color: #cbd5e1; }
+.nav-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+.nav-link.active { background: #2563eb; color: #fff; }
+.label { display: block; font-size: .875rem; font-weight: 600; color: #334155; margin-bottom: .5rem; }
+.field { width: 100%; border: 1px solid #cbd5e1; border-radius: .75rem; padding: .75rem 1rem; background: #fff; }
+.field:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.25); }
+.error { color: #ef4444; font-size: .875rem; margin-top: .25rem; }
+</style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+<header class="sticky top-0 z-20 bg-white text-white shadow-xl">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-4">
+        <div>
+            <h1 class="text-xl font-extrabold tracking-tight text-blue-600">Campus<span class="text-blue-400">Gig</span></h1>
+            <p class="text-[11px] text-slate-400">Employer Portal</p>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-1">
+            {% comment %} <a href="/" class="nav-link">Home</a> {% endcomment %}
+            <a href="{% url 'employer_home' %}" class="nav-link text-slate-400 hover:text-slate-500">Home</a>
+            <a href="/add_job/" class="nav-link active">Post a Job</a>
+            <a href="/job_details/" class="nav-link text-slate-400 hover:text-slate-500">My Job Posts</a>
+            <a href="/application/" class="nav-link text-slate-400 hover:text-slate-500">Applications</a>
+            {% comment %} <a href="" class="nav-link text-slate-400 hover:text-slate-500">Contact</a> {% endcomment %}
+        </nav>
+
+        <div class="flex items-center gap-3">
+            {% if employer %}
+            <div class="hidden xl:block text-right">
+                <p class="text-sm font-semibold">{{ employer.employer_name }}</p>
+                <p class="text-xs text-slate-400">{{ employer.company_name }}</p>
+            </div>
+            <div class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center font-bold text-sm">
+                {{ employer.employer_name|first|upper }}
+            </div>
+            {% endif %}
+            <a href="{% url 'logout' %}" class="hidden lg:block text-sm font-medium text-red-600 hover:text-red-500">Logout</a>
+            <button type="button" aria-label="Toggle Menu"
+                    onclick="document.getElementById('mobileNav').classList.toggle('hidden')"
+                    class="lg:hidden px-3 py-2 rounded-lg border border-slate-700 text-slate-300">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobileNav" class="hidden lg:hidden border-t border-white px-5 py-3 space-y-1">
+        {% comment %} <a href="/" class="nav-link">Home</a> {% endcomment %}
+        <a href="{% url 'employer_home' %}" class="nav-link text-slate-500">Home</a>
+        <a href="/add_job/" class="nav-link active">Post a Job</a>
+        <a href="/job_details/" class="nav-link text-slate-500">My Job Posts</a>
+        <a href="/application/" class="nav-link text-slate-500">Applications</a>
+        {% comment %} <a href="#" class="nav-link">Company Profile</a> {% endcomment %}
+        {% comment %} <a href="" class="nav-link text-slate-500">Contact</a> {% endcomment %}
+        <a href="{% url 'logout' %}" class="nav-link text-red-600 hover:text-red-500">Logout</a>
+    </div>
+</header>
+
+<main class="flex-1 w-full max-w-4xl mx-auto p-5 md:p-10">
+
+    <div class="banner-bg rounded-2xl p-6 md:p-8 text-white mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Post a New Job</h2>
+        <p class="text-slate-300 mt-2">Add job details to connect with talented students.</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="bg-green-100 text-green-700 px-4 py-3 rounded-xl mb-5">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+        <form method="POST" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="bg-red-100 text-red-700 p-3 rounded-lg mb-5">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="mb-6">
+                <label class="label">Job Title *</label>
+                <input type="text" name="job_title" maxlength="100" minlength="3"
+                       pattern="[A-Za-z0-9 .&amp;()'-]+"
+                       title="Use letters, numbers, spaces and common punctuation."
+                       value="{{ form.job_title.value|default:'' }}"
+                       placeholder="Example: Python Developer" required class="field">
+                {% for error in form.job_title.errors %}<p class="error">{{ error }}</p>{% endfor %}
+            </div>
+
+            <div class="mb-6">
+                <label class="label">Job Description *</label>
+                <textarea name="job_description" rows="5" minlength="20" maxlength="5000" required
+                          placeholder="Describe the job responsibilities..."
+                          class="field">{{ form.job_description.value|default:'' }}</textarea>
+                {% for error in form.job_description.errors %}<p class="error">{{ error }}</p>{% endfor %}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="label">Job Location *</label>
+                    <input type="text" name="job_location" maxlength="100" minlength="2"
+                           pattern="[A-Za-z0-9 ,.'-]+" title="Enter a valid location."
+                           value="{{ form.job_location.value|default:'' }}"
+                           placeholder="Example: Kochi" required class="field">
+                    {% for error in form.job_location.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                </div>
+                <div>
+                    <label class="label">Job Type *</label>
+                    <select name="job_type" required class="field">
+                        <option value="">Select Job Type</option>
+                        <option value="Full Time" {% if form.job_type.value == 'Full Time' %}selected{% endif %}>Full Time</option>
+                        <option value="Part Time" {% if form.job_type.value == 'Part Time' %}selected{% endif %}>Part Time</option>
+                        <option value="Internship" {% if form.job_type.value == 'Internship' %}selected{% endif %}>Internship</option>
+                        <option value="Weekend" {% if form.job_type.value == 'Weekend' %}selected{% endif %}>Weekend</option>
+                    </select>
+                    {% for error in form.job_type.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="label">Salary</label>
+                    <input type="text" name="salary" maxlength="100"
+                           pattern="[A-Za-z0-9 ₹,./-]+"
+                           title="Enter a valid salary, for example ₹8000 per month."
+                           value="{{ form.salary.value|default:'' }}"
+                           placeholder="Example: ₹8,000 per month" class="field">
+                    {% for error in form.salary.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                </div>
+                <div>
+                    <label class="label">Number of Vacancies *</label>
+                    <input type="number" name="vacancies" min="1" max="9999" step="1"
+                           value="{{ form.vacancies.value|default:'1' }}" required
+                           onkeydown="if(['-','+','e','E','.'].includes(event.key)) event.preventDefault();"
+                           class="field">
+                    {% for error in form.vacancies.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <label class="label">Required Skills</label>
+                <textarea name="required_skills" rows="3" maxlength="2000"
+                          placeholder="Example: Python, Django, HTML, CSS"
+                          class="field">{{ form.required_skills.value|default:'' }}</textarea>
+                {% for error in form.required_skills.errors %}<p class="error">{{ error }}</p>{% endfor %}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div>
+                    <label class="label">Application Deadline *</label>
+                    <input type="date" name="application_deadline" id="application_deadline"
+                           value="{{ form.application_deadline.value|default:'' }}" required class="field">
+                    {% for error in form.application_deadline.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                </div>
+                <div>
+                    <label class="label">Job Status *</label>
+                    <select name="status" required class="field">
+                        <option value="Active" {% if form.status.value == 'Active' or not form.status.value %}selected{% endif %}>Active</option>
+                        <option value="Inactive" {% if form.status.value == 'Inactive' %}selected{% endif %}>Inactive</option>
+                    </select>
+                    {% for error in form.status.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition">
+                    <i class="fa-solid fa-paper-plane mr-2"></i>Post Job
+                </button>
+                <a href="{% url 'employer_home' %}" class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl text-center font-semibold hover:bg-slate-300 transition">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <footer class="text-center text-xs text-slate-400 mt-10 pt-6 border-t border-slate-200">
+        © 2026 CampusGig. Connecting students with opportunities.
+    </footer>
+</main>
+
+<script>
+    const deadlineInput = document.getElementById("application_deadline");
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+    deadlineInput.min = `${year}-${month}-${day}`;
+</script>
+
+</body>
+</html>

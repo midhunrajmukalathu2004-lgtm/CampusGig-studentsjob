@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusGig | Contact Us</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Header -->
+    <nav class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+            <a href="/student_home/"
+               class="text-2xl font-extrabold text-blue-600">
+                Campus<span class="text-blue-400">Gig</span>
+            </a>
+
+            <a href="/student_home/"
+               class="text-sm font-medium text-slate-600 hover:text-blue-600 transition">
+                Back to Home
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- Contact Section -->
+    <main class="min-h-screen px-4 py-12 md:py-16">
+
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Page Heading -->
+            <div class="text-center mb-10">
+                <p class="text-blue-600 text-xs font-semibold uppercase tracking-widest">
+                    We're Here To Help
+                </p>
+
+                <h1 class="text-3xl md:text-4xl font-bold tracking-tight mt-3">
+                    Contact CampusGig
+                </h1>
+
+                <p class="text-slate-500 mt-4 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+                    Have a question, suggestion, or facing an issue?
+                    Send us a message and we'll be happy to help.
+                </p>
+            </div>
+
+            <!-- Form and Contact Information -->
+            <div class="grid lg:grid-cols-3 gap-6">
+
+                <!-- Contact Information -->
+                <div class="bg-blue-900 text-white rounded-2xl p-7 md:p-8">
+
+                    <h2 class="text-xl font-bold">
+                        Contact Information
+                    </h2>
+
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                        Reach out to us for support related to your account,
+                        job applications, or the CampusGig platform.
+                    </p>
+
+                    <div class="mt-8 space-y-6">
+
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider">
+                                Email
+                            </p>
+                            <p class="text-sm font-medium mt-2">
+                                support@campusgig.com
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider">
+                                Support
+                            </p>
+                            <p class="text-sm font-medium mt-2">
+                                Student Assistance
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider">
+                                Working Hours
+                            </p>
+                            <p class="text-sm font-medium mt-2">
+                                Monday – Friday
+                            </p>
+                            <p class="text-sm text-slate-400 mt-1">
+                                9:00 AM – 5:00 PM
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+
+                    <h2 class="text-xl font-bold text-slate-900">
+                        Send Us a Message
+                    </h2>
+
+                    <p class="text-sm text-slate-500 mt-2 mb-6">
+                        Fill in the details below to contact our team.
+                    </p>
+
+                    <form method="POST" action="{% url 'contact_message'%}">
+                        {% csrf_token %}
+
+                        <div class="grid md:grid-cols-2 gap-5">
+
+                            <!-- Full Name -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                    Full Name
+                                </label>
+
+                                <input type="text"
+                                       name="name"
+                                       
+                                       placeholder="Enter your full name"
+                                       required
+                                       class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 transition">
+                            </div>
+
+                            <!-- Email -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                    Email Address
+                                </label>
+
+                                <input type="email"
+                                       name="email"
+                                       placeholder="Enter your email"
+                                       required
+                                       class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 transition">
+                            </div>
+
+                            <!-- Phone -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                    Phone Number
+                                </label>
+
+                                <input type="tel"
+                                       name="phone"
+                                       placeholder="Enter your phone number"
+                                       pattern="[6-9][0-9]{9}"
+                                       maxlength="10"
+                                       minlength="10"
+
+                                       
+                                       class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 transition">
+                            </div>
+
+                            <!-- Subject -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                    Subject
+                                </label>
+
+                                <select name="subject"
+                                        required
+                                        class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 transition">
+
+                                    <option value="">Select a subject</option>
+                                    <option value="General Inquiry">General Inquiry</option>
+                                    <option value="Account Support">Account Support</option>
+                                    <option value="Job Application">Job Application</option>
+                                    <option value="Technical Issue">Technical Issue</option>
+                                    <option value="Feedback">Feedback</option>
+                                    <option value="Other">Other</option>
+
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <!-- Message -->
+                        <div class="mt-5">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                Message
+                            </label>
+
+                            <textarea name="message"
+                                      rows="5"
+                                      placeholder="Write your message here..."
+                                      required
+                                      class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none resize-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 transition"></textarea>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit"
+                                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-3.5 rounded-xl shadow-sm transition">
+                            Send Message
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800">
+        <div  class="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+
+            <p class="font-semibold text-blue-600">
+                Campus<span class="text-blue-400">Gig</span>
+            </p>
+
+            <p>© 2026 CampusGig. Earn While You Learn.</p>
+
+        </div>
+    </footer>
+
+</body>
+</html>
+
+
+

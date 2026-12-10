@@ -1,0 +1,562 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Messages | CampusGig</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .sidebar-link {
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .sidebar-link:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50">
+
+<div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-950 text-white border-r border-slate-800/80 p-5 hidden md:flex md:flex-col shrink-0">
+
+        <div class="px-2 pt-1 pb-6 mb-6 border-b border-slate-800/80">
+            <h1 class="text-xl font-extrabold tracking-tight text-blue-600">
+                Campus<span class="text-blue-400">Gig</span>
+            </h1>
+
+            <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400 mt-1">
+                Admin Panel
+            </p>
+        </div>
+
+        <nav class="space-y-1.5 flex-1">
+
+            <a href="{% url 'admin_home' %}"
+               class="sidebar-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-300">
+               <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                </svg> 
+               Dashboard
+            </a>
+
+            <a href="{% url 'admin_managestudent' %}"
+               class="sidebar-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-300">
+               <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+                </svg> 
+               Manage Students
+            </a>
+
+            <a href="{% url 'admin_manageemployer' %}"
+               class="sidebar-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-300">
+               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+                </svg> 
+               Manage Employers
+            </a>
+
+            <a href="/admin_managejobs/"
+               class="sidebar-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-300">
+               <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" />
+                </svg> 
+               Manage Jobs
+            </a>
+
+            <a href="/application_view/"
+               class="sidebar-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-300">
+               <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                </svg> 
+               Job Applications
+            </a>
+
+            <a href="/contact/"
+               class="flex items-center gap-3 bg-blue-600 text-white rounded-xl px-3.5 py-2.5 text-sm font-semibold shadow-sm shadow-blue-600/20">
+               <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg> 
+               Contact Messages
+            </a>
+
+        </nav>
+
+        <div class="pt-4 mt-6 border-t border-slate-800/80">
+            <a href="{% url 'logout' %}"
+               class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-red-400 hover:text-red-300 hover:bg-red-500/10 transition">
+               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                </svg> 
+               Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="flex-1 min-w-0 flex flex-col">
+
+        <!-- Mobile Bar -->
+        <div class="md:hidden sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200/80 px-5 py-3.5">
+
+            <div class="flex items-center justify-between">
+
+                <span class="text-lg font-extrabold tracking-tight text-slate-900">
+                    Campus<span class="text-blue-600">Gig</span>
+                </span>
+
+                <button type="button"
+                        onclick="document.getElementById('mobileAdminNav').classList.toggle('hidden')"
+                        class="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition"
+                        aria-label="Toggle Menu">
+
+                    <svg class="w-5 h-5"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor"
+                         stroke-width="1.75">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+            <div id="mobileAdminNav"
+                 class="hidden mt-3 pt-3 border-t border-slate-100 space-y-1">
+
+                <a href="{% url 'admin_home' %}"
+                   class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100 text-sm font-medium">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'admin_managestudent' %}"
+                   class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100 text-sm font-medium">
+                    Manage Students
+                </a>
+
+                <a href="{% url 'admin_manageemployer' %}"
+                   class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100 text-sm font-medium">
+                    Manage Employers
+                </a>
+
+                <a href="/admin_managejobs/"
+                   class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100 text-sm font-medium">
+                    Manage Jobs
+                </a>
+
+                <a href="/application_view/"
+                   class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100 text-sm font-medium">
+                    Job Applications
+                </a>
+
+                <a href="/contact/"
+                   class="block px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-sm font-semibold">
+                    Contact Messages
+                </a>
+
+                <a href="{% url 'logout' %}"
+                   class="block px-3 py-2 rounded-lg text-red-600 hover:bg-red-50 text-sm font-medium">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="flex-1 p-5 md:p-8 lg:p-10 max-w-7xl w-full mx-auto">
+
+            <!-- Header -->
+            <div class="flex flex-wrap justify-between items-start sm:items-center gap-4 pb-6 mb-7 border-b border-slate-200/80">
+
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-blue-600 mb-1.5">
+                        Admin Management
+                    </p>
+
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                        Contact Messages
+                    </h2>
+
+                    <p class="text-sm text-slate-500 mt-1">
+                        View and manage messages submitted through the contact form
+                    </p>
+                </div>
+
+                <a href="{% url 'admin_home' %}"
+                   class="inline-flex items-center gap-2 bg-white border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 px-4 py-2.5 rounded-xl text-sm font-semibold shadow-xs transition">
+
+                    <svg class="w-4 h-4"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor"
+                         stroke-width="2">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+
+                    </svg>
+
+                    Back to Dashboard
+
+                </a>
+
+            </div>
+
+            <!-- Total Messages Only -->
+            <div class="grid grid-cols-1 gap-5 mb-7">
+
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6">
+
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        Total Messages
+                    </p>
+
+                    <h3 class="text-3xl font-bold tracking-tight text-slate-900 mt-2.5">
+                        {{ contact_messages.count }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <!-- Search -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5 mb-7">
+
+                <form method="GET" class="flex flex-wrap gap-3">
+
+                    <div class="relative flex-1 min-w-[220px]">
+
+                        <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
+
+                            <svg class="w-4 h-4"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor"
+                                 stroke-width="1.75">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+
+                            </svg>
+
+                        </span>
+
+                        <input type="text"
+                               id="messageSearch"
+                               name="search"
+                               value="{{ search }}"
+                               placeholder="Search by name, email, subject..."
+                               class="w-full border border-slate-200 bg-slate-50 focus:bg-white rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition">
+
+                    </div>
+
+                    <button type="submit"
+                            class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-xs transition cursor-pointer">
+                        Search
+                    </button>
+
+                    <a href="{% url 'contact' %}"
+                       class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-5 py-2.5 rounded-xl transition">
+                        Reset
+                    </a>
+
+                </form>
+
+            </div>
+
+            <!-- Messages Table -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+
+                <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between gap-4">
+
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">
+                            Message List
+                        </h3>
+
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Messages received from the CampusGig contact form
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full text-left text-sm">
+
+                        <thead class="bg-slate-50/80 border-b border-slate-200/70 text-xs uppercase tracking-wider text-slate-500 font-semibold">
+
+                            <tr>
+                                <th class="px-5 py-3.5">ID</th>
+                                <th class="px-5 py-3.5">Name</th>
+                                <th class="px-5 py-3.5">Email</th>
+                                <th class="px-5 py-3.5">Phone</th>
+                                <th class="px-5 py-3.5">Subject</th>
+                                <th class="px-5 py-3.5">Date</th>
+                                <th class="px-5 py-3.5">Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="messageTable" class="divide-y divide-slate-100">
+
+                            {% for msg in contact_messages %}
+
+                            <tr class="message-row hover:bg-slate-50/80 transition-colors">
+
+                                <td class="px-5 py-4 text-slate-400 font-medium whitespace-nowrap">
+                                    {{ msg.id }}
+                                </td>
+
+                                <td class="px-5 py-4 font-semibold text-slate-900 whitespace-nowrap">
+                                    {{ msg.name }}
+                                </td>
+
+                                <td class="px-5 py-4 text-slate-600 whitespace-nowrap">
+                                    {{ msg.email }}
+                                </td>
+
+                                <td class="px-5 py-4 text-slate-600 whitespace-nowrap">
+                                    {{ msg.phone }}
+                                </td>
+
+                                <td class="px-5 py-4 text-slate-600 whitespace-nowrap">
+                                    {{ msg.subject }}
+                                </td>
+
+                                <td class="px-5 py-4 text-slate-600 whitespace-nowrap">
+                                    {{ msg.submitted_at|date:"d M Y, h:i A" }}
+                                </td>
+
+                                <td class="px-5 py-4 whitespace-nowrap">
+
+                                    <div class="flex items-center gap-2">
+
+                                        <!-- Read Message -->
+                                        <button type="button"
+                                                onclick="openMessageModal(this)"
+                                                data-name="{{ msg.name }}"
+                                                data-email="{{ msg.email }}"
+                                                data-phone="{{ msg.phone }}"
+                                                data-subject="{{ msg.subject }}"
+                                                data-message="{{ msg.message }}"
+                                                data-date="{{ msg.submitted_at|date:'d M Y, h:i A' }}"
+                                                class="inline-flex items-center gap-1 bg-indigo-50 border border-indigo-200/70 text-indigo-700 px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition">
+                                            Read
+                                        </button>
+
+                                        <!-- Reply -->
+                                        <a href="mailto:{{ msg.email }}"
+                                           class="inline-flex items-center gap-1 bg-blue-50 border border-blue-200/70 text-blue-700 px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition">
+                                            Reply
+                                        </a>
+
+                                        <!-- Delete -->
+                                        {% comment %} <form method="POST"
+                                              action="{% url 'delete_contact' msg.id %}"
+                                              onsubmit="return confirm('Delete this contact message?');">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit"
+                                                    class="inline-flex items-center gap-1 bg-red-50 border border-red-200/70 text-red-700 px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-red-600 hover:text-white hover:border-red-600 transition">
+                                                Delete
+                                            </button> {% endcomment %}
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="7" class="px-6 py-12 text-center">
+
+                                    <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center">
+
+                                        <svg class="w-6 h-6"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke="currentColor"
+                                             stroke-width="1.75">
+
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+
+                                        </svg>
+
+                                    </div>
+
+                                    <p class="font-semibold text-slate-900">
+                                        No contact messages found.
+                                    </p>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Message Modal -->
+<div id="messageModal"
+     class="hidden fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4">
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+
+        <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+
+            <h3 class="text-lg font-bold text-slate-900">
+                Contact Message
+            </h3>
+
+            <button type="button"
+                    onclick="closeMessageModal()"
+                    class="text-slate-400 hover:text-slate-700 text-2xl leading-none">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="p-6 space-y-4">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        Name
+                    </p>
+                    <p id="modalName" class="mt-1 font-semibold text-slate-900"></p>
+                </div>
+
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        Email
+                    </p>
+                    <p id="modalEmail" class="mt-1 text-slate-700"></p>
+                </div>
+
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        Phone
+                    </p>
+                    <p id="modalPhone" class="mt-1 text-slate-700"></p>
+                </div>
+
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        Subject
+                    </p>
+                    <p id="modalSubject" class="mt-1 text-slate-700"></p>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        Submitted
+                    </p>
+                    <p id="modalDate" class="mt-1 text-slate-700"></p>
+                </div>
+
+            </div>
+
+            <div class="pt-4 border-t border-slate-100">
+
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Message
+                </p>
+
+                <p id="modalMessage"
+                   class="mt-2 whitespace-pre-wrap break-words text-slate-700"></p>
+
+            </div>
+
+        </div>
+
+        <div class="px-6 py-4 border-t border-slate-100 flex justify-end">
+
+            <button type="button"
+                    onclick="closeMessageModal()"
+                    class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-5 py-2.5 rounded-xl transition">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function openMessageModal(button) {
+        document.getElementById('modalName').textContent = button.dataset.name || '';
+        document.getElementById('modalEmail').textContent = button.dataset.email || '';
+        document.getElementById('modalPhone').textContent = button.dataset.phone || '';
+        document.getElementById('modalSubject').textContent = button.dataset.subject || '';
+        document.getElementById('modalDate').textContent = button.dataset.date || '';
+        document.getElementById('modalMessage').textContent = button.dataset.message || '';
+
+        document.getElementById('messageModal').classList.remove('hidden');
+    }
+
+    function closeMessageModal() {
+        document.getElementById('messageModal').classList.add('hidden');
+    }
+
+    document.getElementById('messageModal').addEventListener('click', function(event) {
+        if (event.target === this) {
+            closeMessageModal();
+        }
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeMessageModal();
+        }
+    });
+</script>
+
+</body>
+</html>
